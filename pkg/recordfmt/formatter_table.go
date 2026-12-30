@@ -67,7 +67,8 @@ func (f *TableFormatter) FormatRecordRows(
 				fmtString = "%*s"
 			}
 
-			if _, err := fmt.Printf(fmtString, widths[j], s); err != nil {
+			_, err := fmt.Fprintf(opts.DataOutput, fmtString, widths[j], s)
+			if err != nil {
 				return err
 			}
 		}
